@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-primary: #00475e;
+  --color-primary-container: #1a5f7a;
+  --color-primary-fixed: #c0e8ff;
+  --color-on-primary: #ffffff;
+  --color-on-primary-fixed: #001e2b;
+  
+  --color-secondary: #415d9b;
+  --color-secondary-container: #a0baff;
+  --color-on-secondary-container: #2c4987;
+  
+  --color-tertiary: #304069;
+  --color-tertiary-container: #485782;
+  
+  --color-background: #f7faf9;
+  --color-on-background: #181c1c;
+  
+  --color-surface: #f7faf9;
+  --color-on-surface: #181c1c;
+  --color-on-surface-variant: #3b4247;
+  
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f1f4f3;
+  --color-surface-container: #ebeeed;
+  --color-surface-container-high: #e6e9e8;
+  --color-surface-container-highest: #e0e3e2;
+  
+  --color-outline: #5a6267;
+  --color-outline-variant: #b0b8bd;
+  
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Explicit dark mode overrides for CSS variables */
+.dark {
+  --color-background: #0c0e0e;
+  --color-on-background: #f7faf9;
+  --color-surface: #121414;
+  --color-on-surface: #f7faf9;
+  --color-on-surface-variant: #b0b8bd;
+  --color-outline: #8a9297;
+  --color-outline-variant: #4a5257;
+  --color-primary: #82d3f0;
+  --color-on-primary: #003548;
+  --color-primary-fixed: #004d64;
+  --color-on-primary-fixed: #c0e8ff;
+  --color-surface-container-lowest: #050505;
+  --color-surface-container-low: #1a1c1c;
+  --color-surface-container: #222424;
+  --color-surface-container-high: #2a2c2c;
+  --color-surface-container-highest: #323434;
+}
+
+@layer base {
+  html, body {
+    @apply bg-background text-on-surface;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-in-from-bottom {
+  from { transform: translateY(1rem); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes zoom-in {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.animate-in {
+  animation-fill-mode: forwards;
+}
+
+.fade-in {
+  animation-name: fade-in;
+}
+
+.slide-in-from-bottom-4 {
+  animation-name: slide-in-from-bottom;
+}
+
+.zoom-in-95 {
+  animation-name: zoom-in;
+}
+
+.duration-500 {
+  animation-duration: 500ms;
+}
+
+.duration-200 {
+  animation-duration: 200ms;
+}
